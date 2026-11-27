@@ -14,6 +14,16 @@ updates:
       development:
         dependency-type: development
         update-types: [minor, patch]
+    ignore:
+      # The types follow the oldest supported Node line ("engines" in package.json), so that
+      # the type check does not accept an API that Node 22 lacks. Raised by hand together
+      # with "engines".
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint and typedoc do not accept TypeScript 7 as a peer yet, so the update
+      # cannot be resolved and the Dependabot run fails. Remove once both allow it.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: deps
 
