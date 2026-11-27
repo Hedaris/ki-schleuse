@@ -1,0 +1,47 @@
+name: Feature request
+description: Something the library should do, or do differently.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The library has a narrow scope on purpose: one request, one checked answer, a human decides. Tool calling, agents and streaming are not planned. A missing redaction pattern or a new adapter is very welcome.
+
+        **Use invented data only** in examples.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation and what gets in the way – not yet the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+      description: If you have an API in mind, sketch it.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - redaction patterns
+        - policy
+        - prompt envelope
+        - response check
+        - audit log
+        - adapters
+        - contract tests
+        - documentation
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: guarantees
+    attributes:
+      label: Effect on the guarantees
+      description: Would this change or weaken one of the guarantees in the README? If you are not sure, say so.
+    validations:
+      required: false

@@ -1,0 +1,90 @@
+{
+  "name": "@hedaris/ki-schleuse",
+  "version": "0.1.0",
+  "description": "A fail-closed gate in front of LLM calls: allowlist policy, field selection, redaction, versioned prompt envelope, response validation and an audit log.",
+  "keywords": [
+    "llm",
+    "ai",
+    "guardrails",
+    "redaction",
+    "pii",
+    "prompt-injection",
+    "audit-log",
+    "human-oversight",
+    "anthropic",
+    "mistral",
+    "zod"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "HEDARIS UG (haftungsbeschränkt)"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hedaris/ki-schleuse.git"
+  },
+  "homepage": "https://github.com/Hedaris/ki-schleuse#readme",
+  "bugs": {
+    "url": "https://github.com/Hedaris/ki-schleuse/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./contract": {
+      "types": "./dist/contract.d.ts",
+      "default": "./dist/contract.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "build:docs": "typedoc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "lint:fix": "eslint . --fix && prettier --write .",
+    "lint:package": "publint --strict && attw --pack . --profile esm-only",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:example": "node examples/basic/index.ts",
+    "test:live": "KI_SCHLEUSE_LIVE=1 vitest run --config vitest.live.config.ts",
+    "prepublishOnly": "npm run build && npm run lint:package"
+  },
+  "peerDependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.15.0",
+    "fast-check": "^4.11.0",
+    "prettier": "^3.10.1",
+    "publint": "^0.3.25",
+    "tsup": "^9.0.0",
+    "typedoc": "^0.28.20",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}

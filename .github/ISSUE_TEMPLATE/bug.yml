@@ -1,0 +1,60 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time.
+
+        **Security problems do not belong here.** If you found a way to break one of the guarantees in the README, report it privately: Security tab → "Report a vulnerability". See SECURITY.md.
+
+        **Use invented data only.** No real names, hosts, addresses, keys or log lines – also not "just as an example".
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal example
+      description: The smallest piece of code that shows the problem, with invented data. The simulator adapter is usually enough.
+      render: ts
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of @hedaris/ki-schleuse
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+    validations:
+      required: true
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: Adapter
+      options:
+        - simulator
+        - anthropic
+        - mistral
+        - my own
+        - not relevant
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: This is not a security problem.
+          required: true
+        - label: The report contains invented data only.
+          required: true

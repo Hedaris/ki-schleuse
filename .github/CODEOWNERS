@@ -1,0 +1,13 @@
+# Who has to review changes. The last matching line wins.
+
+*                         @Hedaris
+
+# Changes to these paths touch the promises of the library or its supply chain and deserve a
+# second pair of eyes in any case. They have the same owner as everything else for now; give
+# them their own line once there is more than one owner:
+#
+#   /src/redaction/
+#   /src/gate.ts
+#   /src/validate.ts
+#   /.github/
+#   /package.json
