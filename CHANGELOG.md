@@ -6,7 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [0.1.0] - unreleased
+### Changed
+
+- README (English and German): install from source with `npm pack` until the first npm release; npm badge removed. Links to the not yet existing tag `v0.1.0` removed.
+
+## 0.1.0 - unreleased
 
 First version. Not yet published.
 
@@ -23,5 +27,4 @@ First version. Not yet published.
 - Adapters without vendor SDKs: `anthropicAdapter`, `mistralAdapter`, and the deterministic, offline `simulatorAdapter`, which is marked as simulated in every result.
 - `@hedaris/ki-schleuse/contract`: contract tests for adapters, independent of the test runner.
 
-[Unreleased]: https://github.com/Hedaris/ki-schleuse/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Hedaris/ki-schleuse/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Hedaris/ki-schleuse/commits/main

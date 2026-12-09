@@ -3,7 +3,6 @@
 A fail-closed gate in front of LLM calls: nothing reaches a model unless it is released, redacted and logged – and nothing comes back unless it passes the check. _Schleuse_ is German for an airlock: data only passes after checks, in both directions.
 
 [![CI](https://github.com/Hedaris/ki-schleuse/actions/workflows/ci.yml/badge.svg)](https://github.com/Hedaris/ki-schleuse/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@hedaris/ki-schleuse)](https://www.npmjs.com/package/@hedaris/ki-schleuse)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Hedaris/ki-schleuse/badge)](https://scorecard.dev/viewer/?uri=github.com/Hedaris/ki-schleuse)
 
@@ -23,11 +22,7 @@ ki-schleuse is a small library that puts these answers into code, in one pipelin
 
 ## 30-second example
 
-This runs offline, with the built-in simulator. No API key, no network.
-
-```sh
-npm install @hedaris/ki-schleuse zod
-```
+This runs offline, with the built-in simulator. No API key, no network. To install, see [Install](#install).
 
 ```ts
 import {
@@ -154,8 +149,13 @@ Each of these is enforced by code and covered by tests.
 
 ## Install
 
+The package is not published on npm yet. Build it from this repository and install the tarball:
+
 ```sh
-npm install @hedaris/ki-schleuse zod
+git clone https://github.com/Hedaris/ki-schleuse.git
+cd ki-schleuse && npm ci && npm run build && npm pack
+# in your project:
+npm install /path/to/ki-schleuse/hedaris-ki-schleuse-0.1.0.tgz zod
 ```
 
 - Node.js 22 or 24. ESM only.

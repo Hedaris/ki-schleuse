@@ -18,11 +18,7 @@ ki-schleuse ist eine kleine Bibliothek, die diese Antworten in Code fasst: in ei
 
 ## Beispiel in 30 Sekunden
 
-Das Beispiel läuft ohne Netz und ohne API-Schlüssel, mit dem eingebauten Simulator.
-
-```sh
-npm install @hedaris/ki-schleuse zod
-```
+Das Beispiel läuft ohne Netz und ohne API-Schlüssel, mit dem eingebauten Simulator. Zur Installation siehe [Installation](#installation).
 
 ```ts
 import {
@@ -141,8 +137,13 @@ Was die Anwendung selbst leisten muss:
 
 ## Installation
 
+Das Paket ist noch nicht auf npm veröffentlicht. Sie bauen es aus diesem Repository und installieren das Archiv:
+
 ```sh
-npm install @hedaris/ki-schleuse zod
+git clone https://github.com/Hedaris/ki-schleuse.git
+cd ki-schleuse && npm ci && npm run build && npm pack
+# im eigenen Projekt:
+npm install /pfad/zu/ki-schleuse/hedaris-ki-schleuse-0.1.0.tgz zod
 ```
 
 - Node.js 22 oder 24, nur ESM.
